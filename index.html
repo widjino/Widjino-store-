@@ -1,0 +1,325 @@
+<!<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geeboy Bet Full App</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f2f2;}
+.header{display:flex;justify-content:space-between;align-items:center;padding:10px;background:white;}
+.balance{background:#ffcc00;padding:5px 10px;border-radius:20px;font-weight:bold;}
+.match{background:white;margin:10px;padding:10px;border-radius:10px;}
+.teams{font-weight:bold;}
+.league{font-size:12px;color:gray;}
+.odds{display:flex;margin-top:10px;}
+.odd-btn{flex:1;margin:5px;padding:10px;background:#1e3a5f;color:white;border:none;border-radius:8px;}
+.odd-btn.active{background:#00c853;}
+.ticket{position:fixed;bottom:0;width:100%;background:#111;color:white;padding:10px;max-height:300px;overflow-y:auto;}
+input{padding:8px;width:80px;margin-top:5px;}
+.btn{background:#00c853;color:white;border:none;padding:8px;border-radius:8px;margin-top:5px;}
+hr{border:0.5px solid #444;}
+</style>
+</head>
+<body>
+<div class="header">
+  <h3>⚽ Geeboy Bet</h3>
+  <div class="balance" id="balance">100 HTG</div>
+</div>
+
+<div id="matchesContainer"></div>
+
+<div class="ticket">
+  <h4>🎟️ Ticket Pari</h4>
+  <div id="ticketDetails">Aucun pari sélectionné</div>
+  <input type="number" id="stake" placeholder="Montant">
+  <div id="gain">Gain: 0 HTG</div>
+  <button class="btn" onclick="placeBet()">Parier</button>
+</div>
+
+<script>
+let balance = 100;
+let ticket = []; // Kenbe tout chwa
+
+// Lis evènman ou bay yo
+let matches = [
+  {matchName:"Real Madrid vs Bayern Munich", league:"Champions League", odds:{ "1":2.1, "X":3.2, "2":3.5 }},
+  {matchName:"Barcelona vs Atlético Madrid", league:"Champions League", odds:{ "1":2.3, "X":3.1, "2":3.0 }},
+  {matchName:"Arsenal vs Sporting", league:"Champions League", odds:{ "1":1.9, "X":3.4, "2":4.2 }},
+  {matchName:"PSG vs Liverpool", league:"Champions League", odds:{ "1":2.0, "X":3.3, "2":3.1 }},
+];
+
+// Kreye HTML pou chak match
+let container = document.getElementById('matchesContainer');
+matches.forEach(m=>{
+  let matchDiv = document.createElement('div');
+  matchDiv.className = 'match';
+  matchDiv.innerHTML = `
+    <div class="teams">${m.matchName}</div>
+    <div class="league">${m.league}</div>
+    <div class="odds">
+      <button class="odd-btn" onclick="select(this,'1',${m.odds["1"]},'${m.matchName}')">1 (${m.odds["1"]})</button>
+      <button class="odd-btn" onclick="select(this,'X',${m.odds["X"]},'${m.matchName}')">X (${m.odds["X"]})</button>
+      <button class="odd-btn" onclick="select(this,'2',${m.odds["2"]},'${m.matchName}')">2 (${m.odds["2"]})</button>
+    </div>
+  `;
+  container.appendChild(matchDiv);
+});
+
+function select(btn,team,odd,matchName){
+  let existing = ticket.find(t=>t.matchName===matchName);
+  if(existing){
+    existing.team = team;
+    existing.odd = odd;
+  } else {
+    ticket.push({matchName, team, odd});
+  }
+  btn.parentElement.querySelectorAll('.odd-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateTicket();
+}
+
+document.getElementById('stake').addEventListener('input', updateTicket);
+
+function updateTicket(){
+  let stake = parseFloat(document.getElementById('stake').value) || 0;
+  let ticketDiv = document.getElementById('ticketDetails');
+  if(ticket.length===0){
+    ticketDiv.innerText = "Aucun pari sélectionné";
+    document.getElementById('gain').innerText = "Gain: 0 HTG";
+    return;
+  }
+  let totalGain = 1;
+  let html = '';
+  ticket.forEach(t=>{
+    html += `Match: ${t.matchName} <br> Pari: ${t.team} <br> Cote: ${t.odd} <hr>`;
+    totalGain *= t.odd;
+  });
+  ticketDiv.innerHTML = html;
+  document.getElementById('gain').innerText = "Gain potentiel: " + (stake*totalGain).toFixed(2) + " HTG";
+}
+
+function placeBet(){
+  let stake = parseFloat(document.getElementById('stake').value);
+  if(ticket.length===0 || !stake || stake>balance){
+    alert("Montant ou pari invalide");
+    return;
+  }
+  balance -= stake;
+  document.getElementById('balance').innerText = balance + " HTG";
+  alert(`Pari placé sur ${ticket.length} match(es) pour ${stake} HTG!`);
+  ticket = [];
+  document.getElementById('stake').value = '';
+  updateTicket();
+  document.querySelectorAll('.odd-btn').forEach(b=>b.classList.remove('active'));
+}
+</script>
+</body>
+</html>
+  <div class="balance" id="balance">100 HTG</div>
+</div>
+
+<div id="matchesContainer"></div>
+
+<div class="ticket">
+  <h4>🎟️ Ticket Pari</h4>
+  <div id="ticketDetails">Aucun pari sélectionné</div>
+  <input type="number" id="stake" placeholder="Montant">
+  <div id="gain">Gain: 0 HTG</div>
+  <button class="btn" onclick="placeBet()">Parier</button>
+</div>
+
+<script>
+let balance = 100;
+let ticket = []; // Kenbe tout chwa
+
+// Lis evènman ou bay yo
+let matches = [
+  {matchName:"Real Madrid vs Bayern Munich", league:"Champions League", odds:{ "1":2.1, "X":3.2, "2":3.5 }},
+  {matchName:"Barcelona vs Atlético Madrid", league:"Champions League", odds:{ "1":2.3, "X":3.1, "2":3.0 }},
+  {matchName:"Arsenal vs Sporting", league:"Champions League", odds:{ "1":1.9, "X":3.4, "2":4.2 }},
+  {matchName:"PSG vs Liverpool", league:"Champions League", odds:{ "1":2.0, "X":3.3, "2":3.1 }},
+];
+
+// Kreye HTML pou chak match
+let container = document.getElementById('matchesContainer');
+matches.forEach(m=>{
+  let matchDiv = document.createElement('div');
+  matchDiv.className = 'match';
+  matchDiv.innerHTML = `
+    <div class="teams">${m.matchName}</div>
+    <div class="league">${m.league}</div>
+    <div class="odds">
+      <button class="odd-btn" onclick="select(this,'1',${m.odds["1"]},'${m.matchName}')">1 (${m.odds["1"]})</button>
+      <button class="odd-btn" onclick="select(this,'X',${m.odds["X"]},'${m.matchName}')">X (${m.odds["X"]})</button>
+      <button class="odd-btn" onclick="select(this,'2',${m.odds["2"]},'${m.matchName}')">2 (${m.odds["2"]})</button>
+    </div>
+  `;
+  container.appendChild(matchDiv);
+});
+
+function select(btn,team,odd,matchName){
+  let existing = ticket.find(t=>t.matchName===matchName);
+  if(existing){
+    existing.team = team;
+    existing.odd = odd;
+  } else {
+    ticket.push({matchName, team, odd});
+  }
+  btn.parentElement.querySelectorAll('.odd-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateTicket();
+}
+
+document.getElementById('stake').addEventListener('input', updateTicket);
+
+function updateTicket(){
+  let stake = parseFloat(document.getElementById('stake').value) || 0;
+  let ticketDiv = document.getElementById('ticketDetails');
+  if(ticket.length===0){
+    ticketDiv.innerText = "Aucun pari sélectionné";
+    document.getElementById('gain').innerText = "Gain: 0 HTG";
+    return;
+  }
+  let totalGain = 1;
+  let html = '';
+  ticket.forEach(t=>{
+    html += `Match: ${t.matchName} <br> Pari: ${t.team} <br> Cote: ${t.odd} <hr>`;
+    totalGain *= t.odd;
+  });
+  ticketDiv.innerHTML = html;
+  document.getElementById('gain').innerText = "Gain potentiel: " + (stake*totalGain).toFixed(2) + " HTG";
+}
+
+function placeBet(){
+  let stake = parseFloat(document.getElementById('stake').value);
+  if(ticket.length===0 || !stake || stake>balance){
+    alert("Montant ou pari invalide");
+    return;
+  }
+  balance -= stake;
+  document.getElementById('balance').innerText = balance + " HTG";
+  alert(`Pari placé sur ${ticket.length} match(es) pour ${stake} HTG!`);
+  ticket = [];
+  document.getElementById('stake').value = '';
+  updateTicket();
+  document.querySelectorAll('.odd-btn').forEach(b=>b.classList.remove('active'));
+}
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geeboy Bet Full App</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f2f2;}
+.header{display:flex;justify-content:space-between;align-items:center;padding:10px;background:white;}
+.balance{background:#ffcc00;padding:5px 10px;border-radius:20px;font-weight:bold;}
+.match{background:white;margin:10px;padding:10px;border-radius:10px;}
+.teams{font-weight:bold;}
+.league{font-size:12px;color:gray;}
+.odds{display:flex;margin-top:10px;}
+.odd-btn{flex:1;margin:5px;padding:10px;background:#1e3a5f;color:white;border:none;border-radius:8px;}
+.odd-btn.active{background:#00c853;}
+.ticket{position:fixed;bottom:0;width:100%;background:#111;color:white;padding:10px;max-height:300px;overflow-y:auto;}
+input{padding:8px;width:80px;margin-top:5px;}
+.btn{background:#00c853;color:white;border:none;padding:8px;border-radius:8px;margin-top:5px;}
+hr{border:0.5px solid #444;}
+</style>
+</head>
+<body>
+<div class="header">
+  <h3>⚽ Geeboy Bet</h3>
+  <div class="balance" id="balance">100 HTG</div>
+</div>
+
+<div id="matchesContainer"></div>
+
+<div class="ticket">
+  <h4>🎟️ Ticket Pari</h4>
+  <div id="ticketDetails">Aucun pari sélectionné</div>
+  <input type="number" id="stake" placeholder="Montant">
+  <div id="gain">Gain: 0 HTG</div>
+  <button class="btn" onclick="placeBet()">Parier</button>
+</div>
+
+<script>
+let balance = 100;
+let ticket = []; // Kenbe tout chwa
+
+// Lis evènman ou bay yo
+let matches = [
+  {matchName:"Real Madrid vs Bayern Munich", league:"Champions League", odds:{ "1":2.1, "X":3.2, "2":3.5 }},
+  {matchName:"Barcelona vs Atlético Madrid", league:"Champions League", odds:{ "1":2.3, "X":3.1, "2":3.0 }},
+  {matchName:"Arsenal vs Sporting", league:"Champions League", odds:{ "1":1.9, "X":3.4, "2":4.2 }},
+  {matchName:"PSG vs Liverpool", league:"Champions League", odds:{ "1":2.0, "X":3.3, "2":3.1 }},
+];
+
+// Kreye HTML pou chak match
+let container = document.getElementById('matchesContainer');
+matches.forEach(m=>{
+  let matchDiv = document.createElement('div');
+  matchDiv.className = 'match';
+  matchDiv.innerHTML = `
+    <div class="teams">${m.matchName}</div>
+    <div class="league">${m.league}</div>
+    <div class="odds">
+      <button class="odd-btn" onclick="select(this,'1',${m.odds["1"]},'${m.matchName}')">1 (${m.odds["1"]})</button>
+      <button class="odd-btn" onclick="select(this,'X',${m.odds["X"]},'${m.matchName}')">X (${m.odds["X"]})</button>
+      <button class="odd-btn" onclick="select(this,'2',${m.odds["2"]},'${m.matchName}')">2 (${m.odds["2"]})</button>
+    </div>
+  `;
+  container.appendChild(matchDiv);
+});
+
+function select(btn,team,odd,matchName){
+  let existing = ticket.find(t=>t.matchName===matchName);
+  if(existing){
+    existing.team = team;
+    existing.odd = odd;
+  } else {
+    ticket.push({matchName, team, odd});
+  }
+  btn.parentElement.querySelectorAll('.odd-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateTicket();
+}
+
+document.getElementById('stake').addEventListener('input', updateTicket);
+
+function updateTicket(){
+  let stake = parseFloat(document.getElementById('stake').value) || 0;
+  let ticketDiv = document.getElementById('ticketDetails');
+  if(ticket.length===0){
+    ticketDiv.innerText = "Aucun pari sélectionné";
+    document.getElementById('gain').innerText = "Gain: 0 HTG";
+    return;
+  }
+  let totalGain = 1;
+  let html = '';
+  ticket.forEach(t=>{
+    html += `Match: ${t.matchName} <br> Pari: ${t.team} <br> Cote: ${t.odd} <hr>`;
+    totalGain *= t.odd;
+  });
+  ticketDiv.innerHTML = html;
+  document.getElementById('gain').innerText = "Gain potentiel: " + (stake*totalGain).toFixed(2) + " HTG";
+}
+
+function placeBet(){
+  let stake = parseFloat(document.getElementById('stake').value);
+  if(ticket.length===0 || !stake || stake>balance){
+    alert("Montant ou pari invalide");
+    return;
+  }
+  balance -= stake;
+  document.getElementById('balance').innerText = balance + " HTG";
+  alert(`Pari placé sur ${ticket.length} match(es) pour ${stake} HTG!`);
+  ticket = [];
+  document.getElementById('stake').value = '';
+  updateTicket();
+  document.querySelectorAll('.odd-btn').forEach(b=>b.classList.remove('active'));
+}
+</script>
+</body>
+</html>
